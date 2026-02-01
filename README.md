@@ -1,24 +1,67 @@
 # Next.js Evals
 
-Agent evaluations for Next.js coding tasks, powered by [`@vercel/agent-eval`](https://www.npmjs.com/package/@vercel/agent-eval).
+Agent and base model evaluations for Next.js coding tasks.
 
 ## Setup
 
 ```bash
 npm install
-cp .env.local .env   # requires VERCEL_OIDC_TOKEN and AI_GATEWAY_API_KEY
 ```
 
-## Usage
+## Base Model Evals (OpenRouter)
+
+Run evals against base models (non-agent) using [OpenRouter](https://openrouter.ai/) as the AI provider.
 
 ```bash
+# Set your OpenRouter API key
+export OPENROUTER_API_KEY="sk-or-v1-your-key-here"
+
+# Dry run — preview what will run
+npm run eval -- --dry
+
+# Run all evals with all models
+npm run eval
+
+# Run with specific model
+npm run eval -- --model "GPT-4o Mini"
+
+# Run specific eval
+npm run eval -- --eval agent-036
+
+# Run with verbose output
+npm run eval -- --verbose
+```
+
+### Available Models
+
+- Claude 4 Sonnet (`anthropic/claude-sonnet-4`)
+- Claude 3.5 Sonnet (`anthropic/claude-3.5-sonnet`)
+- GPT-4o (`openai/gpt-4o`)
+- GPT-4o Mini (`openai/gpt-4o-mini`)
+- Gemini 2.0 Flash (`google/gemini-2.0-flash-001`)
+- DeepSeek V3 (`deepseek/deepseek-chat-v3-0324`)
+
+You can also use any model ID from [OpenRouter's models](https://openrouter.ai/docs/models):
+
+```bash
+npm run eval -- --model "anthropic/claude-3-opus"
+```
+
+## Agent Evals (Vercel Agent-Eval)
+
+Run evals with AI coding agents powered by [`@vercel/agent-eval`](https://www.npmjs.com/package/@vercel/agent-eval).
+
+```bash
+# Requires VERCEL_TOKEN and AI_GATEWAY_API_KEY
+cp .env.local .env
+
 # Dry run — validate all 20 fixtures load correctly
 npx agent-eval cc --dry
 
 # Run all evals
 npx agent-eval cc
 
-# Smoke test — run a single eval (agent-031-proxy-middleware)
+# Smoke test — run a single eval
 npx agent-eval cc-smoke
 ```
 
