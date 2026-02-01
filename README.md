@@ -26,6 +26,30 @@ Experiment configs live in `experiments/`:
 
 - **`cc.ts`** — runs all evals with Claude Code via Vercel AI Gateway
 - **`cc-smoke.ts`** — runs only `agent-031-proxy-middleware` for quick validation
+- **`openrouter.ts`** — runs all evals with Claude Code via OpenRouter
+- **`openrouter-smoke.ts`** — runs only `agent-036-after-response` via OpenRouter
+
+### Using OpenRouter
+
+To run evals using [OpenRouter](https://openrouter.ai/) instead of Vercel AI Gateway:
+
+```bash
+# Set environment variables (use your OpenRouter key for both)
+export OPENROUTER_API_KEY="sk-or-v1-your-key-here"
+export ANTHROPIC_API_KEY="$OPENROUTER_API_KEY"  # agent-eval requires this
+export VERCEL_TOKEN="your-vercel-token"  # Still needed for sandbox
+
+# Dry run
+npx agent-eval openrouter --dry
+
+# Run smoke test (single eval)
+npx agent-eval openrouter-smoke
+
+# Run all evals
+npx agent-eval openrouter
+```
+
+The OpenRouter configuration uses Claude Code's [Anthropic-compatible endpoint](https://openrouter.ai/docs/guides/guides/claude-code-integration) at `https://openrouter.ai/api`. The setup function writes Claude settings files that configure `ANTHROPIC_BASE_URL` and `ANTHROPIC_AUTH_TOKEN` for OpenRouter authentication. See `experiments/openrouter.ts` for details.
 
 ## Eval structure
 
